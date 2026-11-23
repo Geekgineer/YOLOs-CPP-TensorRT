@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/cover.png" alt="YOLOs-TRT" width="100%">
+<img src="data/cover.png" alt="YOLOs-CPP-TensorRT" width="100%">
 
 <br/>
 
@@ -25,11 +25,11 @@ Header-only. TensorRT-native. Zero-copy GPU pipeline. Sub-2ms inference.
 
 ---
 
-## Why YOLOs-TRT?
+## Why YOLOs-CPP-TensorRT?
 
-Most YOLO C++ wrappers treat preprocessing as an afterthought — resizing on the CPU, copying synchronously, rebuilding launch parameters every frame. **YOLOs-TRT** was built from scratch around a single principle: **the GPU should never wait for the CPU**.
+Most YOLO C++ wrappers treat preprocessing as an afterthought — resizing on the CPU, copying synchronously, rebuilding launch parameters every frame. **YOLOs-CPP-TensorRT** was built from scratch around a single principle: **the GPU should never wait for the CPU**.
 
-| | YOLOs-TRT | Typical C++ YOLO Wrappers |
+| | YOLOs-CPP-TensorRT | Typical C++ YOLO Wrappers |
 |---|:---:|:---:|
 | Preprocessing | **GPU** (single CUDA kernel) | CPU (OpenCV) |
 | Host-to-device transfer | **Async** (pinned memory) | Synchronous |
@@ -111,7 +111,7 @@ int main() {
 
 ## 🧩 Supported Models & Tasks
 
-YOLOs-TRT auto-detects the YOLO version from output tensor shapes — **no manual configuration required**.
+YOLOs-CPP-TensorRT auto-detects the YOLO version from output tensor shapes — **no manual configuration required**.
 
 <div align="center">
 
@@ -252,7 +252,7 @@ See the [Quantization Guide](doc/quantization.md) for details on INT8 calibratio
 
 ### Include & Use
 
-YOLOs-TRT is header-only. Include the task header you need, link against TensorRT and CUDA, done.
+YOLOs-CPP-TensorRT is header-only. Include the task header you need, link against TensorRT and CUDA, done.
 
 ```cpp
 #include "yolos/tasks/detection.hpp"      // Detection
@@ -547,7 +547,7 @@ cmake .. -DTENSORRT_DIR=/opt/TensorRT-10.4
 <details>
 <summary><b>"CUDA graph capture failed"</b></summary>
 
-This is expected for **dynamic-shape** models. YOLOs-TRT automatically falls back to standard `enqueueV3` dispatch. Performance impact is minimal (~0.1–0.3 ms).
+This is expected for **dynamic-shape** models. YOLOs-CPP-TensorRT automatically falls back to standard `enqueueV3` dispatch. Performance impact is minimal (~0.1–0.3 ms).
 
 </details>
 
@@ -597,7 +597,7 @@ Contributions are welcome! Please see the [Contributing Guide](doc/contributing.
 
 ## ⭐ Star History
 
-If YOLOs-TRT helps your project, consider giving it a star — it helps others discover it!
+If YOLOs-CPP-TensorRT helps your project, consider giving it a star — it helps others discover it!
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Geekgineer/YOLOs-CPP-TensorRT&type=Date)](https://star-history.com/#Geekgineer/YOLOs-CPP-TensorRT&Date)
 
